@@ -14,7 +14,7 @@
 
 ### 仓库与文档
 
-LeisureSaas 是 B2B2C 多租户订阅与权益平台。`saas/` 下每个子目录都是独立 git 仓库，提交、打 tag、推送都在各自目录里做。`saas/` 根目录本身不是仓库。
+LeisureSaas 是 B2B2C 多租户订阅与权益平台。`lullbase/` 下每个子目录都是独立 git 仓库，提交、打 tag、推送都在各自目录里做。`lullbase/` 根目录本身不是仓库。
 
 | 目录 | 内容 |
 |------|------|
@@ -40,13 +40,13 @@ LeisureSaas 是 B2B2C 多租户订阅与权益平台。`saas/` 下每个子目�
 - 产品接入：`workspace/integrate/README.md`、`gateway/api/openapi/`、`sdk/*/AGENTS.md`。
 - 运维：`workspace/ops/`。决策：`workspace/decisions/`。
 - 方案、需求属于过程文档（`workspace/proposals/`、`workspace/requirements/`）。和代码或 `ARCHITECTURE.md` 冲突时，以代码和 `ARCHITECTURE.md` 为准。
-- 只链接了本仓时读不到 `workspace/`。需要时请用户加链接 `saas/workspace`，不要凭记忆补全跨服务事实。
+- 只链接了本仓时读不到 `workspace/`。需要时请用户加链接 `lullbase/workspace`，不要凭记忆补全跨服务事实。
 
 #### 跨仓改动
 
 - 顺序：microkit → client（dev tag）→ 服务端 / 网关 → `sdk/go` → demo 与 workspace 文档。
 - 跨服务只 import `github.com/leisuresaas/<svc>` 客户端，不 import 别人的 `*-service` 或 `internal`。
-- 本地联编靠 `saas/go.work`（由 `workspace/scripts/sync` 生成）。已提交的 `go.mod` 只写 tag，不写相对路径 `replace`。
+- 本地联编靠 `lullbase/go.work`（由 `workspace/scripts/sync` 生成）。已提交的 `go.mod` 只写 tag，不写相对路径 `replace`。
 - 配置模板是各仓 `config.example.yaml`，本地 `config.yaml` 不入库。
 
 #### 常用命令
